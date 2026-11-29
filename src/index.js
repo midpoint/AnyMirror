@@ -90,9 +90,12 @@ async function routeRequest(request, env, ctx) {
 
   const firstSegment = url.pathname.split("/").filter(Boolean)[0];
 
-  if (firstSegment === "repo") {
-    return repositories.fetch(stripToolPrefix(request, "repo", "repo"), env, ctx);
+  if (firstSegment === "repo" || firstSegment === "catalog") {
+    return textResponse("Not Found", { status: 404 });
   }
+  // if (firstSegment === "repo") {
+  //   return repositories.fetch(stripToolPrefix(request, "repo", "repo"), env, ctx);
+  // }
 
   if (firstSegment === "pkg") {
     return routePackageRequest(request, env, ctx);
